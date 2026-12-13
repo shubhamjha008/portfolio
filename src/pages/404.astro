@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../config';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <section class="simple">
+    <div class="container">
+      <p class="label">Error 404</p>
+      <h1>Lost in <em>transit</em>.</h1>
+      <p class="lead">This page doesn't exist, or it has moved. Press <kbd>Ctrl K</kbd> to jump anywhere.</p>
+      <a class="btn" href={link()}>Back to the portfolio</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .simple { min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 8rem 0 4rem; }
+  h1 { font-size: clamp(4rem, 13vw, 9.5rem); line-height: 0.9; margin: 1rem 0 1.5rem; }
+  h1 em { color: var(--accent-ink); }
+  .lead { font-size: 1.2rem; color: var(--ink-2); margin-bottom: 2rem; }
+  kbd { font-family: var(--mono); font-size: 0.85em; padding: 0.1rem 0.4rem; border: 1px solid var(--line-strong); border-radius: 6px; }
+</style>

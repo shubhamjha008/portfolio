@@ -1,0 +1,272 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import serifUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import serifItalicUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import '../styles/global.css';
+import { site, link } from '../config';
+
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title, description = site.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.headline}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const year = new Date().getFullYear();
+
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'work', label: 'Work' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f2eee6" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifItalicUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Set theme before first paint (no flash). Saved choice > OS preference.
+      (function () {
+        var d = document.documentElement, t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+        d.classList.add('js');
+        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0f0e0c' : '#f2eee6';
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: site.name,
+      jobTitle: site.role,
+      description: site.description,
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+      sameAs: [site.linkedin, site.github].filter(Boolean),
+      ...(Astro.site && { url: Astro.site.href }),
+    })} />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></g></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></g></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></g></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></g></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6.5 9.5v9M6.5 6v.01M10.5 18.5v-5.25a3.25 3.25 0 0 1 6.5 0v5.25M10.5 9.5v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5C9.1 9.8 11.3 7.6 12 3Z" fill="currentColor" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="logo" href={link()}>
+          <span class="logo-mark" aria-hidden="true">sj</span>
+          <span class="logo-text">{site.name}</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <ul>{sections.map((s) => <li><a href={link(`#${s.id}`)} data-nav={s.id}>{s.label}</a></li>)}</ul>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="icon sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        </button>
+        <button class="icon-btn cmdk-btn" type="button" data-cmdk-open aria-haspopup="dialog" aria-label="Open menu and command palette">
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+          <span class="menu-label" aria-hidden="true">Menu</span>
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer cv">
+      <div class="container">
+        <div class="footer-row">
+          <p class="label">© {year} {site.name}</p>
+          <p class="label">Designed &amp; built by me · Astro</p>
+          <a class="label link-u" href="#main">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Command palette (also the mobile menu) -->
+    <dialog class="cmdk" id="cmdk" aria-label="Command palette">
+      <div class="cmdk-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <input type="text" placeholder="Jump to a section or run a command…" aria-label="Search commands" aria-controls="cmdk-list" autocomplete="off" spellcheck="false" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdk-list">
+        <p class="label cmdk-group" data-group>Navigate</p>
+        <ul>
+          {sections.map((s) => (
+            <li><a class="cmdk-item" href={link(`#${s.id}`)} data-cmd><svg class="icon" aria-hidden="true"><use href="#i-hash" /></svg>{s.label}<span>Go</span></a></li>
+          ))}
+        </ul>
+        <p class="label cmdk-group" data-group>Actions</p>
+        <ul>
+          <li><button class="cmdk-item" type="button" data-cmd data-action="theme"><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>Toggle light / dark theme<span>Theme</span></button></li>
+          <li><button class="cmdk-item" type="button" data-cmd data-action="copy-email"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>Copy email address<span>Copy</span></button></li>
+          <li><a class="cmdk-item" href={`mailto:${site.email}`} data-cmd><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Send an email<span>Mail</span></a></li>
+          <li><a class="cmdk-item" href={site.linkedin} target="_blank" rel="noopener me" data-cmd><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>Open LinkedIn<span>New tab</span></a></li>
+          {site.resumeUrl && <li><a class="cmdk-item" href={site.resumeUrl} download data-cmd><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>Download CV<span>File</span></a></li>}
+        </ul>
+        <p class="cmdk-empty" hidden>No matching commands.</p>
+      </div>
+      <div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script define:vars={{ email: site.email }} is:inline>window.__EMAIL__ = email;</script>
+    <script>
+      const root = document.documentElement;
+      const motionOK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+      /* ── Header state + active section ───────────────────── */
+      const onScroll = () => root.classList.toggle('scrolled', scrollY > 30);
+      requestAnimationFrame(onScroll);
+      addEventListener('scroll', onScroll, { passive: true });
+
+      const navLinks = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav!, a]));
+      if (navLinks.size && 'IntersectionObserver' in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            const a = navLinks.get(e.target.id);
+            if (!a) return;
+            if (e.isIntersecting) { navLinks.forEach((l) => { l.classList.remove('active'); l.removeAttribute('aria-current'); }); a.classList.add('active'); a.setAttribute('aria-current', 'true'); }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        navLinks.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+      }
+
+      /* ── Toast ────────────────────────────────────────────── */
+      const toastEl = document.querySelector<HTMLElement>('.toast')!;
+      let toastTimer = 0;
+      const toast = (msg: string) => {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2200);
+      };
+      const copyEmail = async () => {
+        try { await navigator.clipboard.writeText((window as any).__EMAIL__); toast('Email copied to clipboard'); }
+        catch { location.href = `mailto:${(window as any).__EMAIL__}`; }
+      };
+      document.querySelectorAll('[data-copy-email]').forEach((b) => b.addEventListener('click', copyEmail));
+
+      /* ── Theme toggle with circular reveal ───────────────── */
+      const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+      const syncThemeUI = () => {
+        const dark = root.dataset.theme === 'dark';
+        themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark ? '#0f0e0c' : '#f2eee6';
+      };
+      syncThemeUI();
+      const toggleTheme = (origin?: { x: number; y: number }) => {
+        const apply = () => {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+          syncThemeUI();
+        };
+        const doc = document as any;
+        if (!doc.startViewTransition || !motionOK) return apply();
+        const { x, y } = origin ?? { x: innerWidth - 60, y: 36 };
+        const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const t = doc.startViewTransition(apply);
+        t.ready.then(() => {
+          root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: 'cubic-bezier(.22,.8,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        });
+      };
+      themeBtn.addEventListener('click', (e) => {
+        const b = themeBtn.getBoundingClientRect();
+        toggleTheme(e.detail ? { x: e.clientX, y: e.clientY } : { x: b.left + b.width / 2, y: b.top + b.height / 2 });
+      });
+
+      /* ── Command palette ─────────────────────────────────── */
+      const dlg = document.getElementById('cmdk') as HTMLDialogElement;
+      const input = dlg.querySelector('input')!;
+      const items = [...dlg.querySelectorAll<HTMLElement>('[data-cmd]')];
+      const empty = dlg.querySelector<HTMLElement>('.cmdk-empty')!;
+      const groups = [...dlg.querySelectorAll<HTMLElement>('[data-group]')];
+      const open = () => { input.value = ''; filter(); dlg.showModal(); input.focus(); };
+      const filter = () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach((it) => { const m = it.textContent!.toLowerCase().includes(q); it.parentElement!.hidden = !m; if (m) shown++; });
+        groups.forEach((g) => { const list = g.nextElementSibling!; g.hidden = ![...list.children].some((li) => !(li as HTMLElement).hidden); });
+        empty.hidden = shown > 0;
+      };
+      const visible = () => items.filter((it) => !it.parentElement!.hidden);
+      document.querySelectorAll('[data-cmdk-open]').forEach((b) => b.addEventListener('click', open));
+      addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+      });
+      input.addEventListener('input', filter);
+      dlg.addEventListener('keydown', (e) => {
+        const list = visible();
+        const i = list.indexOf(document.activeElement as HTMLElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length]?.focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); i <= 0 ? input.focus() : list[i - 1].focus(); }
+        else if (e.key === 'Enter' && document.activeElement === input && list[0]) { e.preventDefault(); list[0].click(); }
+      });
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) return dlg.close(); // backdrop click
+        const it = (e.target as HTMLElement).closest<HTMLElement>('[data-cmd]');
+        if (!it) return;
+        const action = it.dataset.action;
+        dlg.close();
+        if (action === 'theme') toggleTheme();
+        if (action === 'copy-email') copyEmail();
+      });
+
+      /* ── Scroll reveal ───────────────────────────────────── */
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+        reveals.forEach((el) => io.observe(el));
+      } else reveals.forEach((el) => el.classList.add('in'));
+    </script>
+
+    <style is:global>
+      .site-footer { padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); }
+      .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+      .footer-row p { margin: 0; }
+      .toast {
+        position: fixed; left: 50%; bottom: 1.5rem; z-index: 300; translate: -50% 150%;
+        padding: 0.75rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 0.95rem;
+        box-shadow: var(--shadow); transition: translate 0.4s var(--ease); pointer-events: none;
+      }
+      .toast:empty { visibility: hidden; }
+      .toast.show { translate: -50% 0; }
+    </style>
+  </body>
+</html>

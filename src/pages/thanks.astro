@@ -1,0 +1,21 @@
+---
+// Shown after a no-JavaScript form submission (Web3Forms redirects here).
+import Base from '../layouts/Base.astro';
+import { link } from '../config';
+---
+<Base title="Thank you" description="Your message has been sent." noindex>
+  <section class="simple">
+    <div class="container">
+      <p class="label">Message sent</p>
+      <h1>Thank <em>you</em>.</h1>
+      <p class="lead">Your message is in my inbox. I'll get back to you soon.</p>
+      <a class="btn" href={link()}>Back to the portfolio</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .simple { min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 8rem 0 4rem; }
+  h1 { font-size: clamp(4rem, 14vw, 10rem); line-height: 0.9; margin: 1rem 0 1.5rem; }
+  h1 em { color: var(--accent-ink); }
+  .lead { font-size: 1.2rem; color: var(--ink-2); margin-bottom: 2rem; }
+</style>
