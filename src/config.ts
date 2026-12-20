@@ -34,7 +34,7 @@ export const site = {
   showClientNames: false,
 
   /** Web3Forms access key for the contact form — free at https://web3forms.com (sent to the email you register). */
-  web3formsKey: '',
+  web3formsKey: '5a15c908-f29e-4936-8ec4-60864885fbbb',
 };
 
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
